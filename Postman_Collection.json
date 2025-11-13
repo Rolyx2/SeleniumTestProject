@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "Example API Test Collection",
+    "_postman_id": "12345678-1234-1234-1234-123456789abc",
+    "description": "This collection demonstrates how to add tests in Postman. It includes examples of various API testing scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Request with Tests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Check if response status is 200",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check response time",
+              "pm.test(\"Response time is less than 500ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "// Test 3: Check if response is JSON",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 4: Check specific field in response",
+              "pm.test(\"Response has 'data' field\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('data');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Example GET request with multiple test assertions"
+      },
+      "response": []
+    },
+    {
+      "name": "POST Request with Tests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Check if status is 201 (Created)",
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Check if response contains expected fields",
+              "pm.test(\"Response contains id\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "});",
+              "",
+              "// Test 3: Validate response data matches request",
+              "pm.test(\"Response title matches request\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title).to.eql('Test Title');",
+              "});",
+              "",
+              "// Test 4: Save response data to environment variable",
+              "pm.test(\"Save created post ID\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"postId\", jsonData.id);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Test Title\",\n    \"body\": \"Test Body\",\n    \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Example POST request with validation tests"
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Request with Tests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Check if update was successful (200 OK)",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Validate updated data",
+              "pm.test(\"Title was updated\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title).to.eql('Updated Title');",
+              "});",
+              "",
+              "// Test 3: Check response structure",
+              "pm.test(\"Response has all required fields\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.all.keys('id', 'title', 'body', 'userId');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"id\": 1,\n    \"title\": \"Updated Title\",\n    \"body\": \"Updated Body\",\n    \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Example PUT request with update validation"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Request with Tests",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Check if deletion was successful",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Test 2: Check response is empty object (API specific)",
+              "pm.test(\"Response is empty or valid\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Example DELETE request with deletion validation"
+      },
+      "response": []
+    },
+    {
+      "name": "Advanced Tests - Schema Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Define expected JSON schema",
+              "const schema = {",
+              "    \"type\": \"object\",",
+              "    \"required\": [\"id\", \"title\", \"body\", \"userId\"],",
+              "    \"properties\": {",
+              "        \"id\": { \"type\": \"number\" },",
+              "        \"title\": { \"type\": \"string\" },",
+              "        \"body\": { \"type\": \"string\" },",
+              "        \"userId\": { \"type\": \"number\" }",
+              "    }",
+              "};",
+              "",
+              "// Test 1: Validate response against schema",
+              "pm.test(\"Response matches expected schema\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(tv4.validate(jsonData, schema)).to.be.true;",
+              "});",
+              "",
+              "// Test 2: Validate data types",
+              "pm.test(\"ID is a number\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "});",
+              "",
+              "// Test 3: Validate string is not empty",
+              "pm.test(\"Title is not empty\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        },
+        "description": "Advanced test example with JSON schema validation"
+      },
+      "response": []
+    },
+    {
+      "name": "Tests with Environment Variables",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Pre-request script: Set up test data",
+              "pm.environment.set(\"testUserId\", 1);"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Test 1: Verify using environment variable",
+              "pm.test(\"User ID matches environment variable\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    var expectedUserId = pm.environment.get(\"testUserId\");",
+              "    pm.expect(jsonData.userId).to.eql(parseInt(expectedUserId));",
+              "});",
+              "",
+              "// Test 2: Chain requests by saving data",
+              "pm.test(\"Save post data for next request\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.environment.set(\"savedPostId\", jsonData.id);",
+              "    pm.environment.set(\"savedPostTitle\", jsonData.title);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/{{testUserId}}",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "Example using environment variables and pre-request scripts"
+      },
+      "response": []
+    }
+  ]
+}
